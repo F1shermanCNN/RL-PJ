@@ -1,0 +1,20 @@
+\contentsline {section}{\numberline {1}研究问题与实验环境}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}用真实动作优势检验信用判断}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}地图、策略与采样预算}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}分支采样的局部收益与预算分配}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}实验一：重复模拟能改善哪一类信用判断？}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}实验二：增加动作种类，还是重复同一个动作？}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}从低频分支到 GAE + Q}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}实验三：降低触发概率能省下多少预算？}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}实验四：用 GAE 评价整条轨迹，用分支复核少数动作}{4}{subsection.3.2}%
+\contentsline {section}{\numberline {4}决策感知的信用纠错}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}实验五：用不同时间尺度的分歧寻找误判}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}实验六：分支实际纠正了多少判断？}{5}{subsection.4.2}%
+\contentsline {section}{\numberline {5}信用纠错带来的决策收益}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}实验七：只改一次选择，整局成功率能提高多少？}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}收益来自重复采样，还是选点规则？}{6}{subsection.5.2}%
+\contentsline {section}{\numberline {6}适用条件与完整训练表现}{7}{section.6}%
+\contentsline {subsection}{\numberline {6.1}实验八：公共路径、岔路数量与奖励延迟}{7}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}实验九：把相同规则用于整个训练过程}{7}{subsection.6.2}%
+\contentsline {section}{\numberline {7}结论与下一步实验}{8}{section.7}%
+\contentsline {section}{附录 实验索引与复核方法}{8}{section*.15}%

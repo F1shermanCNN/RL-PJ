@@ -1,0 +1,30 @@
+\section{结论与下一步实验}
+本项目从一次偶然失败可能造成的错误信用判断出发，考察了怎样分配有限的模拟预算。对于已经执行的动作，增加同一动作的独立后续次数最能降低估计误差。对于整个状态的平均梯度，增加按策略抽取的动作次数更有效。这个区别决定了我们采用固定原动作的分支方式。
+
+\textbf{最有效的复核信号是不同时间尺度的估计分歧。} 特殊图中，按分歧排在前五分之一的候选动作有 94.30\% 原本判错。以 GAE 处理整条轨迹、用分支复核高分动作后，关键动作正确率由 69.60\% 提高至 86.24\%。只改变终局岔路的一次选择，整局成功率仍提高 3.34 个百分点。
+
+\textbf{最适合复核的是少数能够影响成败、且后续模拟成本较低的决策。} 完整训练中，纯 GAE 的最终成功率更高。下一轮可分别在训练预算的前 10\% 和 25\% 启用 DA，之后停止分支。与全程 DA 和纯 GAE 比较首次达到 76\% 成功率的步数、达标比例及最终成功率，检验早期纠错能否兼顾后期采样效率。
+
+\section*{附录  实验索引与复核方法}
+\addcontentsline{toc}{section}{附录  实验索引与复核方法}
+\begin{numbers}{项目根目录下的实验档案。各轮使用独立种子组。}
+\begin{tabular}{lll}\toprule
+研究节点 & 种子范围 & 入口文件\\\midrule
+局部信用分配 &7301--7320&\texttt{COMPARE.md}\\
+模拟预算与频率 &7801--7820&\texttt{MK\_BALANCE.md}\\
+GAE + Q &9101--9120&\texttt{plain\_pg/README.md}\\
+决策感知与接管 &9701--9720&\texttt{decision\_aware/STANDARD.md}\\\bottomrule
+\end{tabular}
+\end{numbers}
+决策感知实验的数据目录为 \texttt{decision\_aware/results/standard/}。在其下的 \texttt{analysis/} 中，\texttt{main.csv} 汇总局部误差和纠错，\texttt{detect.csv} 记录错误识别，\texttt{ablation.csv} 记录分支预算和重复次数，\texttt{contrasts.csv} 保存配对差值。一次接管成功率由 \texttt{deploy/results.csv} 的 \texttt{base} 与 \texttt{gain\_fork} 相加得到。完整训练的结果见 \texttt{training/seeds.csv} 和 \texttt{extended/seeds.csv}。
+
+配对区间先在每个种子内对地图等权求平均，再对 20 个种子有放回重采样 10,000 次，取 2.5\% 与 97.5\% 分位数。各轮在本轮定义的位置集合内比较。第 2、3 节的关键位置按真实动作价值差筛选，第 4 节起还要求位置满足分支条件。
+
+\begin{numbers}{特殊图冻结初始策略的敏感性分析。每行只改变一项设置。}
+\begin{tabular}{lll}\toprule
+改变的参数 & 实验档位 & 推荐正确率（\%）\\\midrule
+分支上限，$K=5$ & 5\%、10\%、20\%、40\% & 79.53、84.15、86.24、83.52\\
+$K$，上限 20\% & 2、3、5、9、17 & 78.18、81.37、86.24、86.51、82.45\\\bottomrule
+\end{tabular}
+\end{numbers}
+

@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}\setCJKsansfont{SimHei}\setCJKmonofont{FangSong}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}}
+\usepackage{geometry,graphicx,float,booktabs,multirow,amsmath,amssymb,xcolor,subcaption}
+\usepackage[unicode]{hyperref}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={终局奖励下的时间信用分配}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.06}
+\setlength{\intextsep}{10pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\plotfig}[2]{\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{figures/#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
+\newenvironment{numbers}[1]{\begin{table}[H]\centering\caption{#1}\vspace{5pt}\small}{\end{table}}
+\title{Temporal Credit Assignment with Terminal Rewards\\[5pt]\large 终局奖励下的时间信用分配\\从分支采样到决策感知的信用纠错}
+\author{Reinforcement Learning Final Project Report}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\section*{研究贡献}
+我们在 GridWorld 中比较了重复评估同一个动作与探索更多动作的收益，设计了按估计分歧和决策重要性选择分支的方法，并用一次关键决策对整局成败的影响检验信用纠错的价值。
+\begin{abstract}
+在只有终局反馈的任务中，一次失败可能让智能体低估先前做出的正确选择。我们将分支采样与广义优势估计（Generalized Advantage Estimation，GAE）结合，优先复核不同时间尺度下评价分歧较大、选错代价较高的动作。在十组具有终局岔路的地图上，每种方法最多使用 12 万步交互。相对 GAE，关键动作推荐正确率从 69.60\% 提高到 86.24\%。从起点出发，只在终局岔路采纳一次推荐，成功率从 72.13\% 提高到 75.47\%。两项改善在 20 个配对种子上方向一致。完整训练中，分支减少了独立轨迹数量，后期净纠错转负，训练成功率仍以 GAE 最高。
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/Introduction}
+\input{sections/Allocation}
+\input{sections/Hybrid}
+\input{sections/DecisionAware}
+\input{sections/Results}
+\input{sections/Conclusion}
+\input{sections/Appendix}
+\end{document}
+
+
