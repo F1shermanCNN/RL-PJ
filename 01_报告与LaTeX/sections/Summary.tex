@@ -1,0 +1,36 @@
+\section{总结：从一次信用误判到完整训练收益}
+\label{sec:summary}
+\definecolor{flowblue}{HTML}{204A86}
+\definecolor{flowgreen}{HTML}{006F61}
+\definecolor{flowink}{HTML}{152F49}
+\noindent 一次失败可能来自后续偶然事件。我们沿着三个问题展开实验：\textbf{哪个动作值得复核、复核能否改变决策、为此花多少预算才划算？}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\newcommand{\flowrow}[6]{
+\node[circle,fill=#2,text=white,minimum size=7.5mm,inner sep=0pt,font=\bfseries\small] at (.42,#1) {#3};
+\node[anchor=west,text=#2,font=\bfseries\large,inner sep=0pt] at (1.10,#1) {#4};
+\node[anchor=east,text=#2,font=\small,inner sep=0pt] at (15.65,#1) {#5};
+\node[anchor=north west,text=flowink,inner sep=0pt,text width=14.55cm,align=left,font=\small] at (1.10,#1-.36) {#6};
+}
+\foreach \i in {0,...,6}{\draw[->,>=stealth,line width=1pt,color=flowblue!55] (.42,{-2.18*\i-.47})--(.42,{-2.18*\i-1.70});}
+\flowrow{0}{flowblue}{1}{重复模拟能看清一个动作的价值吗？}{实验一}{
+固定策略，在同一格重做原动作。特殊图指定终局岔路的优势均方误差由广义优势估计（GAE）的 0.1510 降至 0.0453，\textbf{降低约 70\%}。}
+\flowrow{-2.18}{flowblue}{2}{有限的模拟次数该分给谁？}{实验二至三}{
+多抽动作（$M$）有利于估计状态平均梯度，多次续采（$K$）有利于评价原动作。降低触发概率 $P$ 能留出更多主轨迹，却使未复核位置的误差增大。}
+\flowrow{-4.36}{flowblue}{3}{用 GAE 处理整条轨迹，用 Vine-Q 复核少数动作}{实验四}{
+固定一个动作，取原回报与四次续采的均值估计动作价值 $Q$。选中位置用 $\hat Q-\hat V$ 替换 GAE，普通图和特殊图的局部误差分别下降 \textbf{4.40\% 和 3.79\%}。}
+\flowrow{-6.54}{flowblue}{4}{优先复核哪些动作？}{实验五至六}{
+特殊图上，时间尺度分歧最高的前 20\% 候选中有 \textbf{94.30\%} 原本判错。再考虑动作间的价值差，决策感知选点的净纠错次数达到随机选点的 \textbf{2.22 倍}。}
+\flowrow{-8.72}{flowgreen}{5}{纠错能改变一局的结果吗？}{实验七至八}{
+固定策略、相同预算，特殊图关键动作推荐正确率从 69.60\% 升至 86.24\%。只在终局岔路采纳一次推荐，\textbf{整局成功率从 72.13\% 升至 75.47\%}。}
+\flowrow{-10.90}{flowgreen}{6}{为什么把分支用于全程训练，优势却消失了？}{实验九至十}{
+20\% 预算下，后期改错的动作多于纠正的动作。降到 2\% 或 4\% 后，七个阶段平均净纠错均为正。逐步衰减有助早期学习，最终未稳定领先固定低频分支。}
+\flowrow{-13.08}{flowgreen}{7}{为什么最终固定为 4\%？}{实验十一至十二}{
+22 档扫描中，4\% 与 5\% 的平均最终成功率仅差 0.005 个百分点，前者\textbf{少用 20.3\% 的分支步数}。每 12 万步最多分给额外模拟 4,800 步。}
+\flowrow{-15.26}{flowgreen}{8}{完整训练能否稳定超过 GAE？}{实验十三}{
+两轮特殊图训练、两档学习率均领先。预算验证中，固定 4\% 相对 GAE 提高 \textbf{0.414 个百分点}，新增多岔路图提高 \textbf{0.660 个百分点}。普通图低 0.024 个百分点。}
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{最终选择}\quad 对关键岔路影响成败、终局具有随机性的任务，采用固定 4\% 分支预算的 Decision-Aware GAE + Q。普通 GridWorld 优先使用纯 GAE。
+\clearpage

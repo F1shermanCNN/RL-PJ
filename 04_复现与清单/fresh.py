@@ -6,8 +6,12 @@ dest=Path(sys.argv[1]).resolve()
 if dest.is_relative_to(root.parent):raise SystemExit('Choose a path outside the archive')
 dest.mkdir(parents=True,exist_ok=False)
 for s in root.rglob('*'):
-    if s.is_file() and (s.suffix in {'.py','.cpp','.cmd','.md','.txt'} and 'results' not in s.parts and 'results_bcgw' not in s.parts or s.name=='combined.csv'):
-        p=dest/s.relative_to(root)
+    rel=s.relative_to(root)
+    if not s.is_file():continue
+    if rel.as_posix()=='vineppo/results/standard_analysis/combined.csv' or (
+        not any(x.startswith('results') for x in rel.parts[:-1])
+        and (s.suffix in {'.py','.cpp','.cmd','.md','.txt','.in','.ipynb'} or rel.parts[0]=='configs')):
+        p=dest/rel
         p.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(s,p)
 print(dest)

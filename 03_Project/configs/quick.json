@@ -1,0 +1,29 @@
+{
+  "mode": "quick",
+  "reps": 32,
+  "seeds": 1,
+  "steps": 32000,
+  "budgets": [
+    64,
+    128
+  ],
+  "costs": [
+    0,
+    4
+  ],
+  "maps": [
+    "maze"
+  ],
+  "train_caps": [
+    48,
+    128
+  ],
+  "train_c": 1,
+  "direction": 0.6,
+  "default_k": 1,
+  "batch": 4,
+  "seed": 20261228,
+  "lr": 0.08,
+  "eval": 100
+}
+

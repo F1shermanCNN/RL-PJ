@@ -1,0 +1,2 @@
+map,seed,warm,method,start,pre_steps,reps,true_norm,variance,mse,avg_steps,precision_steps,zero_signal,steps_success,steps_spent,updates_success,updates_spent,seconds_success,seconds_spent,n_updates,suffix_share,sites_per_root,extra_per_site,hit50,hit80,hit90,elapsed
+maze,0,0,E4x1,0.03157799502787385,0,2048,0.01068193066747257,0.4185655609712289,0.41855805563363935,186.021484375,2729679.26171875,0,0.1071299424304031,74523,0.8882990806131895,250,0.9585788082864174,0.2496329000023252,100,0.894113226789045,3.95,4.0,,,,0.3915350999996008

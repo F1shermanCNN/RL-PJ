@@ -1,0 +1,2 @@
+seed,name,h,slip,pos,t,method,B,c,N,pilot_m,pilot_k,alpha,U,W,mean_k,mean_m,theory,bias,variance,mse,se,cosine,cosine_coverage,cost,pilot_ratio,env_steps,pilot_steps,fallback,stat,budget,infeasible,seconds
+412766030,holdout,20,0.1,0,20,F4,128,4,200,4,4,0.25,0.0023374306995341742,0.038363634141011016,4.0,16.0,0.000745521202174183,0.002565524752323906,0.0006646959680961284,0.000671277885350915,4.874298170265343e-05,0.3443803582105819,0.975,128.0,0.0,1266.88,0.0,0.0,0.0,0.0,0.0,0.01367019999997865

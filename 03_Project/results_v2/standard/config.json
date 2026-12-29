@@ -1,0 +1,47 @@
+{
+  "level": "standard",
+  "seeds": 3,
+  "steps": 75000,
+  "updates": 250,
+  "seconds": 0.25,
+  "reps": 2048,
+  "seed": 20261228,
+  "batch": 4,
+  "horizon": 20,
+  "lr": 0.08,
+  "slip": 0.1,
+  "target_relative_rmse": 0.5,
+  "pretrain_limit": 1200,
+  "maps": [
+    "maze",
+    "holdout",
+    "fork",
+    "open",
+    "eight"
+  ],
+  "cold": [
+    "RF",
+    "Single",
+    "Enum",
+    "CRN",
+    "H1",
+    "H2x1",
+    "history",
+    "count",
+    "joint",
+    "V1"
+  ],
+  "warm": [
+    "RF",
+    "Enum",
+    "H1",
+    "joint",
+    "V1"
+  ],
+  "thresholds": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "version": "6bd1116319c1a743f13a6969d30298b10cad3677059c2c7712c37db0836e23f2"
+}

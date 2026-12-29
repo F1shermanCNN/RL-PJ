@@ -1,0 +1,71 @@
+{
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    13
+  ],
+  "seeds": [
+    9001,
+    9002,
+    9003
+  ],
+  "methods": [
+    [
+      0,
+      4,
+      1.0,
+      "RF_BL",
+      null
+    ],
+    [
+      1,
+      4,
+      1.0,
+      "VineQ",
+      null
+    ],
+    [
+      2,
+      4,
+      1.0,
+      "PPO_GAE",
+      null
+    ],
+    [
+      3,
+      4,
+      1.0,
+      "PPO_Q",
+      null
+    ],
+    [
+      4,
+      4,
+      1.0,
+      "VinePPO",
+      null
+    ]
+  ],
+  "cap": 120000,
+  "ms": 5.0,
+  "header": [
+    "steps",
+    "base",
+    "trunks",
+    "ms",
+    "success",
+    "hits",
+    "sse",
+    "valid",
+    "correct",
+    "all_sse",
+    "clipped",
+    "checks",
+    "batches"
+  ],
+  "seconds": 4.188613199999963
+}

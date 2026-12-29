@@ -1,0 +1,2 @@
+map,seed,warm,method,start,pre_steps,reps,true_norm,variance,mse,avg_steps,precision_steps,zero_signal,steps_success,steps_spent,updates_success,updates_spent,seconds_success,seconds_spent,n_updates,suffix_share,sites_per_root,extra_per_site,hit50,hit80,hit90,elapsed
+eight,1,0,Enum,0.09187316954058058,0,2048,0.015851306106869557,1.2996250556979345,1.2995925700151287,182.30126953125,3771813.2666015625,0,0.32744878088148893,74735,0.8238112473306158,250,0.9569045968183355,0.24965069996869715,108,0.8898508061818425,1.8912037037037037,8.0,,,,0.4147776999998314

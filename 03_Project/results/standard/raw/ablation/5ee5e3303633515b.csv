@@ -1,0 +1,2 @@
+seed,name,h,slip,pos,t,method,B,c,N,pilot_m,pilot_k,alpha,U,W,mean_k,mean_m,theory,bias,variance,mse,se,cosine,cosine_coverage,cost,pilot_ratio,env_steps,pilot_steps,fallback,stat,budget,infeasible,seconds
+1612385436,maze,20,0.1,12,10,both,256,4,200,4,4,0.1,0.029647002520252565,0.10720372988091824,1.0,51.0,0.0026833476941406044,0.0025526495739065683,0.002929248304676806,0.00293576432452397,0.00021976078680377705,0.6328268670799438,1.0,255.0,0.0,481.235,0.0,1.0,0.0,1.0,0.0,0.00590119999833405

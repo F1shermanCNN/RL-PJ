@@ -1,0 +1,2 @@
+map,seed,warm,method,start,pre_steps,reps,true_norm,variance,mse,avg_steps,precision_steps,zero_signal,steps_success,steps_spent,updates_success,updates_spent,seconds_success,seconds_spent,n_updates,suffix_share,sites_per_root,extra_per_site,hit50,hit80,hit90,elapsed
+holdout,2,0.8,V1,0.8003112172120437,14587,2048,0.026518521761256762,0.9407247976991164,0.9407391389924383,166.3759765625,890277.8505859375,0,0.8711286253312331,74829,0.906440077568678,250,0.9457223631904468,0.24963569996361912,116,0.898715738550562,16.334051724137932,1.0,0,0,,0.38981670000066515

@@ -2,6 +2,7 @@
 \usepackage[UTF8,scheme=plain,fontset=none]{ctex}
 \IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}\setCJKsansfont{SimHei}\setCJKmonofont{FangSong}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}}
 \usepackage{geometry,graphicx,float,booktabs,multirow,amsmath,amssymb,xcolor,subcaption}
+\usepackage{tikz}
 \usepackage[unicode]{hyperref}
 \geometry{margin=1in}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={终局奖励下的时间信用分配}}
@@ -24,11 +25,12 @@
 \maketitle
 \vspace{-2em}
 \section*{研究贡献}
-我们在 GridWorld 中比较了重复评估同一个动作与探索更多动作的收益，设计了按估计分歧和决策重要性选择分支的方法，并用一次关键决策对整局成败的影响检验信用纠错的价值。
+我们将分支采样与广义优势估计（Generalized Advantage Estimation，GAE）结合，按估计分歧和决策重要性选择复核位置。研究依次检验动作评价、一次关键选择和完整训练，并区分分支总量与分配时机的作用。
 \begin{abstract}
-在只有终局反馈的任务中，一次失败可能让智能体低估先前做出的正确选择。我们将分支采样与广义优势估计（Generalized Advantage Estimation，GAE）结合，优先复核不同时间尺度下评价分歧较大、选错代价较高的动作。在十组具有终局岔路的地图上，每种方法最多使用 12 万步交互。相对 GAE，关键动作推荐正确率从 69.60\% 提高到 86.24\%。从起点出发，只在终局岔路采纳一次推荐，成功率从 72.13\% 提高到 75.47\%。两项改善在 20 个配对种子上方向一致。完整训练中，分支减少了独立轨迹数量，后期净纠错转负，训练成功率仍以 GAE 最高。
+一次失败可能掩盖先前正确的选择。我们先用重复模拟纠正部分动作评价，在特殊 GridWorld 的终局岔路只采纳一次推荐，就让成功率由 72.13\% 提高到 75.47\%。但将总交互预算的 20\% 分给训练分支时，完整策略仍落后于 GAE。通过阶段消融和预算扫描，我们发现 4\% 至 5\% 附近的训练收益相近。固定 4\% 比 5\% 少用约五分之一的分支交互，在两轮独立种子的特殊图训练中都超过 GAE。预算验证中，两档学习率平均提升 0.414 个百分点，新增多岔路图提升 0.660 个百分点。普通图依然以纯 GAE 为宜。
 \end{abstract}
-\tableofcontents
+\noindent\textbf{研究主线}\quad 局部误判 $\rightarrow$ 选择性复核 $\rightarrow$ 决策收益 $\rightarrow$ 预算优化 $\rightarrow$ \hyperref[sec:summary]{完整训练验证与总结}。
+{\small\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
 \input{sections/Introduction}
 \input{sections/Allocation}
@@ -36,7 +38,14 @@
 \input{sections/DecisionAware}
 \input{sections/Results}
 \input{sections/Conclusion}
+\input{sections/Schedule}
+\input{sections/Timing}
+\input{sections/Budget}
+\input{sections/Stability}
+\input{sections/Summary}
 \input{sections/Appendix}
 \end{document}
+
+
 
 

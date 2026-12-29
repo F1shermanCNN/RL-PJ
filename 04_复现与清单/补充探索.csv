@@ -1,0 +1,10 @@
+﻿主题,源码,结果,说明,用途
+早期基线与自适应分支,run_experiments.py,results/standard/summary.csv,README.md,训练、方差、消融与泛化。参数见 configs。
+密集分支与成本盈亏平衡,standard_cost.py,results_v2/standard/cost/break_even.csv,STANDARD_COST.md,结合环境交互和耗时比较采样成本。
+成本感知与跨环境随机对照,standard_cross.py,results_v3/standard_cross/paired/overview.csv,STANDARD_CROSS.md,固定时间下，跨环境收益不稳定。
+动作重复与信用分配预实验,vine_v4/experiment.py,results_v4/standard/credit_avg.csv,STANDARD_V4.md,分开观察动作估计、梯度和训练。
+终局奖励下的对照实验,credit_control/run.py,results_credit/terminal/fork_mean.csv,TERMINAL_CREDIT.md,查看逐步信用与终局岔路指标。
+特殊地图与公共路径,bcgw/full.py,results_bcgw/full20/summary.csv,BCGW.md,完整方法对照及三项假设。
+特殊地图精简对照,bcgw/three_methods.py,results_bcgw/three_methods/summary.csv,BCGW_THREE.md,早期精简比较，报告主线使用实验 01 的跨地图结果。
+备用路线与探索,diversity/run.py,diversity/results/standard/paired.csv,diversity/README.md,区分早期发现出口与训练后封路成功率。
+VinePPO 独立对照,vineppo/run.py,vineppo/results/standard_paired/paired.csv,vineppo/STANDARD.md,使用不同的策略更新框架，单独查阅。

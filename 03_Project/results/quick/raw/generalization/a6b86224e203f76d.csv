@@ -1,0 +1,2 @@
+seed,name,h,slip,pos,t,method,B,c,N,pilot_m,pilot_k,alpha,U,W,mean_k,mean_m,theory,bias,variance,mse,se,cosine,cosine_coverage,cost,pilot_ratio,env_steps,pilot_steps,fallback,stat,budget,infeasible,seconds
+2817362832,open,20,0.1,0,20,oracle,128,4,32,4,4,0.25,0.05674530438355568,0.146162825113587,4.0,16.0,0.005830375666372027,0.016777186955062064,0.004154034294320873,0.004435508296445978,0.0006713581455037155,-0.04945732009623262,1.0,128.0,0.0,1190.375,0.0,0.0,0.0,0.0,0.0,0.0028863999996247003

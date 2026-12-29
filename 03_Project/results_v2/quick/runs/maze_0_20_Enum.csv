@@ -1,0 +1,2 @@
+map,seed,warm,method,start,pre_steps,reps,true_norm,variance,mse,avg_steps,precision_steps,zero_signal,steps_success,steps_spent,seconds_success,seconds_spent,updates_success,updates_spent,n_updates,suffix_share,sites_per_root,extra_per_site,hit50,hit80,hit90,elapsed
+maze,0,0.2,Enum,0.2090528466608293,6972,256,0.05135703539565365,3.3165807749200216,3.3169257449026848,101.06640625,508364.0234375,0,0.27567466387824735,11672,0.4461717447218364,0.04478000000017346,0.4509576287147091,70,30,0.8030328992460589,1.8833333333333333,4.0,,,,0.06615810000039346

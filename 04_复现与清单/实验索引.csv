@@ -1,0 +1,72 @@
+﻿实验,主题,报告位置,源码（相对 03_Project）,数据（相对 03_Project）,图号,表号,结论
+1,结构分支与局部优势,§2.1 · 第3页,"bcgw/compare.py
+bcgw/compare_plot.py","results_bcgw/compare/seeds.csv
+results_bcgw/compare/summary.csv
+results_bcgw/compare/paired.csv",[1],[1],指定终局岔路上，结构分支相对 GAE 的均方误差降低约 70%。
+2,动作数 M 与重复次数 K,§2.2 · 第3页,"bcgw/mk_run.py
+bcgw/mk.cpp
+bcgw/mk_plot.py","results_bcgw/mk/extended/local.csv
+results_bcgw/mk/extended/probes.csv",[2],[],固定模拟条数，重复原动作有利于判断该动作；增加动作数有利于估计状态平均梯度。
+3,分支概率 P,§3.1 · 第4页,"bcgw/mk_run.py
+bcgw/mk.cpp
+bcgw/mk_plot.py","results_bcgw/mk/extended/frozen.csv
+results_bcgw/mk/extended/train.csv
+results_bcgw/mk/extended/summary.csv",[],[2],降低频率后，普通图训练成功率回升，局部误差增大。
+4,GAE + Q 混合估计,§3.2 · 第4页,"plain_pg/run.py
+plain_pg/engine.cpp
+plain_pg/analyze.py","plain_pg/standard/seeds.csv
+plain_pg/standard/summary.csv
+plain_pg/standard/paired.csv",[],[3],混合估计相对 GAE 在普通图和特殊图分别降低 4.40% 和 3.79% 的误差。
+5,识别 GAE 误判,§4.1 · 第5页,"decision_aware/core.py
+decision_aware/engine.cpp
+decision_aware/diagnose.py","decision_aware/results/standard/evaluation/ranking.csv
+decision_aware/results/standard/analysis/detect.csv",[],[4],特殊图中按分歧排名前 20% 的候选动作有 94.30% 原本判错。
+6,净纠错与局部精度,§4.2 · 第5页,"decision_aware/diagnose.py
+decision_aware/report_full.py","decision_aware/results/standard/evaluation/diagnostic.csv
+decision_aware/results/standard/analysis/main.csv
+decision_aware/results/standard/analysis/ablation.csv",[],"[5,14]",决策感知方法在特殊图平均净纠错 175.08 次，随机分支为 78.72 次。
+7,关键动作与单次接管,§5 · 第6页,"decision_aware/deploy.py
+decision_aware/counterfactual.py
+decision_aware/matched.py
+decision_aware/evidence.py","decision_aware/results/standard/deploy/results.csv
+decision_aware/results/standard/counterfactual.csv
+decision_aware/results/standard/deploy/matched.csv
+decision_aware/results/standard/analysis/contrasts.csv",[3],[6],同预算下特殊图动作正确率提高 16.64 个百分点，单次接管成功率提高 3.34 个百分点。
+8,适用条件与奖励延迟,§6.1 · 第7页,"bcgw/world.py
+decision_aware/core.py
+decision_aware/deploy.py
+decision_aware/diagnose.py","decision_aware/results/standard/analysis/maps.csv
+decision_aware/results/standard/analysis/contrasts.csv","[4, 5]",[],单岔路系列提高 4.07 个百分点，等长多岔路系列提高 2.61 个百分点。
+9,完整训练与阶段诊断,§6.2 · 第7页,"decision_aware/train.py
+decision_aware/extended.py
+decision_aware/diagnose.py","decision_aware/results/standard/training/seeds.csv
+decision_aware/results/standard/extended/seeds.csv
+decision_aware/results/standard/analysis/training.csv
+decision_aware/results/standard/analysis/long.csv
+decision_aware/results/standard/analysis/ablation.csv",[5],[7],固定 20% 时训练成功率 77.85%，低于 GAE 的 78.14%。
+10,动态衰减与固定低频,第8–9页,"stage_vine/compare.py
+stage_vine/run.py
+stage_vine/followup.py
+stage_vine/core.py
+stage_vine/engine.cpp
+stage_vine/standard_analysis.py","stage_vine/results/standard/meta.json
+stage_vine/results/standard/summary.csv
+stage_vine/results/standard/contrasts.csv
+stage_vine/results/standard/timecourse.csv
+stage_vine/results/standard/seeds.csv",[6],"[8, 9]",与固定 2% 相比，4% 降至零改善早期学习，最终没有稳定领先。
+11,固定预算扫描,第10页,"budget_scan/engine.cpp
+budget_scan/core.py
+budget_scan/run.py
+budget_scan/analysis.py","budget_scan/results/selection.csv
+budget_scan/results/locked.json
+budget_scan/results/validation.csv
+budget_scan/results/means.csv
+budget_scan/results/peaks.csv",[7],[10],固定 4% 和 5% 收益接近，4% 少用约 20.3% 的分支步数。
+12,平均预算与分配幅度,第11页,"budget_scan/run.py
+budget_scan/analysis.py","budget_scan/results/means.csv
+budget_scan/results/paired.csv",[8],[11],平均预算 4% 在七种时间分配方式的平均表现中居首。
+13,跨轮次与新增图验证,第12页,"budget_scan/run.py
+budget_scan/analysis.py","budget_scan/results/paired.csv
+budget_scan/results/newmaps.csv
+budget_scan/results/validation.csv
+stage_vine/results/standard/vs_gae.csv",[9],[12],固定 4% 在原特殊图两轮均领先 GAE，新增图平均提升 0.660 个百分点，普通图未获益。

@@ -1,0 +1,22 @@
+{
+  "envs": [
+    "gates8",
+    "gates16",
+    "maze",
+    "holdout",
+    "noisy",
+    "long"
+  ],
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105
+  ],
+  "local_n": 20000,
+  "scan_n": 1024,
+  "credit_n": 512,
+  "steps": 40000,
+  "updates": 100
+}
